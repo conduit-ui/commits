@@ -1,0 +1,84 @@
+{
+    "name": "conduit-ui/commits",
+    "description": "GitHub commits management package built on github-connector",
+    "keywords": [
+        "conduit-ui",
+        "github",
+        "commits",
+        "laravel"
+    ],
+    "homepage": "https://github.com/conduit-ui/commits",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Conduit UI",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "conduit-ui/github-connector": "dev-master",
+        "saloonphp/saloon": "^3.10",
+        "illuminate/contracts": "^10.0||^11.0||^12.0",
+        "spatie/laravel-package-tools": "^1.16|^2.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.13",
+        "nunomaduro/collision": "^7.10||^8.0",
+        "orchestra/testbench": "^8.0||^9.0",
+        "pestphp/pest": "^2.34||^3.0",
+        "pestphp/pest-plugin-arch": "^2.7||^3.0",
+        "pestphp/pest-plugin-laravel": "^2.3||^3.0",
+        "phpstan/extension-installer": "^1.3",
+        "phpstan/phpstan-deprecation-rules": "^1.1",
+        "phpstan/phpstan-phpunit": "^1.3",
+        "spatie/laravel-ray": "^1.35"
+    },
+    "autoload": {
+        "psr-4": {
+            "ConduitUI\\Commits\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ConduitUI\\Commits\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": "@composer run prepare",
+        "clear": "@php vendor/bin/testbench package:purge-conduit-ui-commits --ansi",
+        "prepare": "@php vendor/bin/testbench package:discover --ansi",
+        "build": [
+            "@composer run prepare",
+            "@php vendor/bin/testbench workbench:build --ansi"
+        ],
+        "start": [
+            "Composer\\Config::disableProcessTimeout",
+            "@composer run build",
+            "@php vendor/bin/testbench serve"
+        ],
+        "analyse": "vendor/bin/phpstan analyse",
+        "test": "vendor/bin/pest",
+        "test-coverage": "vendor/bin/pest --coverage",
+        "format": "vendor/bin/pint"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "phpstan/extension-installer": true
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "ConduitUI\\Commits\\CommitsServiceProvider"
+            ],
+            "aliases": {
+                "Commits": "ConduitUI\\Commits\\Facades\\Commits"
+            }
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
